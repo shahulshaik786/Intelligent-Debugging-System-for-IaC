@@ -1,0 +1,16 @@
+---
+- name: Create user accounts
+  hosts: all
+  become: true
+  tasks:
+    - name: Ensure user 'deploy' exists
+      user:
+        name: deploy
+        shell: /bin/bash
+        state: present
+
+    - name: Add user to 'sudo' group
+      user:
+        name: deploy
+        groups: sudo
+        append: yes

@@ -1,0 +1,16 @@
+- name: Install Apache Web Server
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Ensure Apache is installed
+      apt:
+        name: apache2
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Ensure Apache is running
+      service:
+        name: apache2
+        state: started
+        enabled: true
+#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
